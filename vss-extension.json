@@ -11,27 +11,23 @@
     }
   ],
   "icons": {
-    "default": "images/icon.png"
+    "default": "dist/images/icon.png"
   },
   "categories": ["Azure Repos"],
   "contributions": [
     {
       "id": "my-tab",
-      "type": "ms.vss-web.tab",
-      "targets": ["ms.vss-code-web.code-hub"],
+      "type": "ms.vss-work-web.work-item-form-page",
+      "targets": ["ms.vss-work-web.work-item-form"],
       "properties": {
         "name": "My Extension",
-        "uri": "dist/bundle.js"
+        "uri": "dist/index.html"
       }
     }
   ],
   "files": [
     {
       "path": "dist",
-      "addressable": true
-    },
-    {
-      "path": "images/icon.png",
       "addressable": true
     }
   ]

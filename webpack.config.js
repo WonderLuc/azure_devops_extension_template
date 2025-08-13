@@ -1,4 +1,5 @@
 const path = require('path');
+const CopyWebpackPlugin = require('copy-webpack-plugin');
 
 module.exports = {
   entry: './src/index.js',
@@ -7,7 +8,8 @@ module.exports = {
     filename: 'bundle.js',
     library: {
       type: 'this'
-    }
+    },
+    clean: true
   },
   module: {
     rules: [
@@ -37,5 +39,13 @@ module.exports = {
   resolve: {
     extensions: ['.js', '.jsx']
   },
+  plugins: [
+        new CopyWebpackPlugin({
+          patterns: [
+            { from: 'src/index.html', to: 'index.html' },
+            { from: 'images', to: 'images' }  
+          ],
+        }),
+      ],
   mode: 'production'
 };

@@ -2,13 +2,21 @@ import React, { useEffect } from 'react';
 import * as SDK from 'azure-devops-extension-sdk';
 
 function App() {
-  useEffect(() => {
-    // Сообщаем, что расширение успешно загружено и готово к работе
+  useEffect(async () => {
+    await SDK.init();
+    await SDK.ready();
+     SDK.register(SDK.getContributionId(), function() {
+        return {
+          // Add any Azure DevOps event handler types here.
+            onLoaded: (args) => { console.log(args)},
+        };
+    });
+    // Notify azure that extension successfully loaded and azure may hide the spinner
     SDK.notifyLoadSucceeded();
   }, []);
 
   return (
-    <div style={{ padding: '20px', fontFamily: 'Segoe UI', maxWidth: '800px' }}>
+    <div>
       <h2>Hello from Azure DevOps Extension!</h2>
       <p>This extension is built with:</p>
       <ul>
