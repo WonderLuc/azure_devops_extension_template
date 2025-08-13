@@ -1,0 +1,38 @@
+{
+  "manifestVersion": 1,
+  "id": "my-react-js-extension",
+  "version": "1.0.0",
+  "name": "My React JS Extension",
+  "description": "A minimal Azure DevOps extension built with React and JavaScript.",
+  "publisher": "wonderluc",
+  "targets": [
+    {
+      "id": "Microsoft.VisualStudio.Services"
+    }
+  ],
+  "icons": {
+    "default": "images/icon.png"
+  },
+  "categories": ["Azure Repos"],
+  "contributions": [
+    {
+      "id": "my-tab",
+      "type": "ms.vss-web.tab",
+      "targets": ["ms.vss-code-web.code-hub"],
+      "properties": {
+        "name": "My Extension",
+        "uri": "dist/bundle.js"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "dist",
+      "addressable": true
+    },
+    {
+      "path": "images/icon.png",
+      "addressable": true
+    }
+  ]
+}
