@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "id": "my-react-js-extension",
-  "version": "1.0.17",
+  "version": "1.0.0",
   "name": "My React JS Extension",
   "description": "A minimal Azure DevOps extension built with React and JavaScript.",
   "publisher": "wonderluc",
