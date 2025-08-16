@@ -1,11 +1,13 @@
 const path = require('path');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 
+let entries = {Tab: './src/Tab/index.js', Hub: './src/Hub/index.js'}
+
 module.exports = {
-  entry: './src/index.js',
+  entry: entries,
   output: {
     path: path.resolve(__dirname, 'dist'),
-    filename: 'bundle.js',
+    filename: '[name]/[name].js',
     library: {
       type: 'this'
     },
@@ -42,7 +44,7 @@ module.exports = {
   plugins: [
         new CopyWebpackPlugin({
           patterns: [
-            { from: 'src/index.html', to: 'index.html' },
+            { from: '**/**/*.html', context: 'src'},
             { from: 'images', to: 'images' }  
           ],
         }),

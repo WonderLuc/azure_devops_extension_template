@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import * as SDK from 'azure-devops-extension-sdk';
 
-function App() {
+function Hub() {
   useEffect(async () => {
     await SDK.init();
     await SDK.ready();
@@ -18,6 +18,7 @@ function App() {
   return (
     <div>
       <h2>Hello from Azure DevOps Extension!</h2>
+      <h3>It's your Hub!</h3>
       <p>This extension is built with:</p>
       <ul>
         <li>React (JavaScript)</li>
@@ -29,4 +30,4 @@ function App() {
   );
 }
 
-export default App;
+export default Hub;

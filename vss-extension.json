@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "id": "my-react-js-extension",
-  "version": "1.0.0",
+  "version": "1.0.17",
   "name": "My React JS Extension",
   "description": "A minimal Azure DevOps extension built with React and JavaScript.",
   "publisher": "wonderluc",
@@ -15,13 +15,27 @@
   },
   "categories": ["Azure Repos"],
   "contributions": [
-    {
+     {
       "id": "my-tab",
       "type": "ms.vss-work-web.work-item-form-page",
       "targets": ["ms.vss-work-web.work-item-form"],
       "properties": {
         "name": "My Extension",
-        "uri": "dist/index.html"
+        "uri": "dist/Tab/Tab.html"
+      }
+    },   
+    {
+      "id": "my-hub",
+      "type": "ms.vss-web.hub",
+      "targets": [
+        "ms.vss-work-web.work-hub-group"
+      ],
+      "properties": {
+        "name": "My Extension",
+        "uri": "dist/Hub/Hub.html",
+        "icon": "fa fa-clock-o",
+        "order": 100,
+        "group": "Work"
       }
     }
   ],
@@ -30,5 +44,9 @@
       "path": "dist",
       "addressable": true
     }
+  ],
+   "scopes": [
+    "vso.work",
+    "vso.work_write"
   ]
 }

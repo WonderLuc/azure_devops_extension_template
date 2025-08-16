@@ -4,12 +4,14 @@
   "description": "Azure DevOps extension with React",
   "main": "dist/bundle.js",
   "scripts": {
-    "build": "webpack --mode production",
-    "package": "npx tfx-cli extension create --rev-version"
+    "compile": "webpack --mode production",
+    "package": "npx tfx-cli extension create --rev-version",
+    "build": "npm run compile && npm run package"
   },
   "dependencies": {
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "tfx-cli": "^0.21.3"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
